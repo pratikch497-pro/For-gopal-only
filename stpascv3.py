@@ -1,81 +1,64 @@
-import random #random is a built-in module is use to pick randomly.
-score = 0 #In every code starting it will be at zero. 
-computer_score = 0
-total=0
-draw=0
-a =str(input('what is your name:  ')).strip().lower()
+import random
 
-if a.strip() != '':
-    print(f'{a}! welcome to game.','in this game you have to chose either stone or scissor or paper.')
-    while True:    
-        list_of_the_game_stone_paper_scissor=['stone','paper','scissor']
-        c = random.choice(['stone','paper','scissor']) #it the random.choice who will choose the string.
-        print('i have choosed')  #computer choice.
-        d = input('It is your turn to chose. What you have choosed: ').strip().lower() #for input what you choosed.
-        if d=='exit':
-              #it will break when type exit and imparts accuracy.
-              if total == 0:
-                    print('NO GAME PLAYED.')
-              else:
-                    print('\n--------:THE ACCURACY:-------')
-                    print (f'the score is {score}.')
-                    print(f'draws: {draw}.')
-                    print (f'the score of computer is: {computer_score}.')
-                    print (f'total: {total}.')
-                    print(f'{a}! accuracy is:  {score/total*100}.')
-                   
-                    print (f'Computer accuracy {computer_score/total*100}.')
-                #it control who is the winner.   
-                    if score>computer_score:
-                         print(f'RESULT- {a} you are the winner.')
-                    elif computer_score > score:
-                         print('RESULT- Computer is the winner.')  
-                    elif computer_score == score:
-                        print('RESULT- It is a draw.')                                      
-              print ('thanks for playing it.')
-              break #it is for stop and break the continuously path
-                    
-        if  d == ' ' or d not in ['stone', 'paper', 'scissor']:
-          #it is having the list of the game.
-          #it is for the person if some one doesn't give any input or given wrong input according to list.
+CHOICES = ['stone', 'paper', 'scissor']
+# Each key beats the value it points to.
+BEATS = {'stone': 'scissor', 'paper': 'stone', 'scissor': 'paper'}
+
+score = 0
+computer_score = 0
+total = 0
+draw = 0
+
+name = input('what is your name:  ').strip().lower()
+
+if name != '':
+    print(f'{name}! welcome to game. In this game you have to choose either stone or scissor or paper.')
+    print("Type 'exit' to stop and see your results.")
+    while True:
+        computer = random.choice(CHOICES)
+        player = input('It is your turn to choose. What have you chosen: ').strip().lower()
+
+        if player == 'exit':
+            if total == 0:
+                print('NO GAME PLAYED.')
+            else:
+                print('\n--------:THE ACCURACY:-------')
+                print(f'the score is {score}.')
+                print(f'draws: {draw}.')
+                print(f'the score of computer is: {computer_score}.')
+                print(f'total: {total}.')
+                print(f'{name}! accuracy is: {score / total * 100:.1f}%')
+                print(f'Computer accuracy: {computer_score / total * 100:.1f}%')
+                if score > computer_score:
+                    print(f'RESULT- {name} you are the winner.')
+                elif computer_score > score:
+                    print('RESULT- Computer is the winner.')
+                else:
+                    print('RESULT- It is a draw.')
+            print('thanks for playing it.')
+            break
+
+        if player not in CHOICES:
+            # A wrong input is not a played game, so it is not counted in total.
             print('ERROR')
-            print ('PLEASE DO NOT DO SPELLING ERROR.')
-            error = input('Do you want to play more: ')
-            total+=1
-            if error !='yes':
-                print ('THANKS FOR PLAYING THE GAME.')
+            print('PLEASE CHECK YOUR SPELLING: stone, paper or scissor.')
+            again = input('Do you want to play more (yes/no): ').strip().lower()
+            if again != 'yes':
+                print('THANKS FOR PLAYING THE GAME.')
                 print(f'Your score is {score}.')
                 break
-            else:
-                continue
-                
+            continue
+
+        print(f'Computer choice: {computer}')
+        total += 1
+        if player == computer:
+            print('DRAW.')
+            draw += 1
+        elif BEATS[player] == computer:
+            print('YOU WIN.')
+            score += 1
         else:
-            if c =='stone' and d=='paper':
-            #it will say you win the game.
-                print('YOU WIN🏆.')
-                score+=1
-                total+=1#it will add up the score how much you win.
-             
-            elif c =='paper' and d=='scissor':
-            #it will say you win the game.
-                print('YOU WIN🏆.')
-                score+=1
-                total+=1#it will add up the score how much you win.
-            elif c =='scissor'and d=='stone':
-            #it will say you win the game.
-                print('YOU WIN🏆.')
-                total+=1
-                score+=1
-                #it will add up the score how much you win.
-            elif d==c:
-                total+=1
-                print ('DRAW.')
-                draw+=1
-            else:
-            #it will say you lose the game.
-                print('YOU LOSE.')  
-                computer_score+=1
-                total+=1
-                print (f'Computer choice {c}')
+            print('YOU LOSE.')
+            computer_score += 1
 else:
     print('ENTER YOUR NAME FIRST FROM NEXT TIME.')

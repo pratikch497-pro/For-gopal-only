@@ -1,22 +1,23 @@
-def call():
-    m=float(input('Enter the no.1 for gcd: '))
-    n=float(input('Enter the no.2 for gcd: '))
-    while True:
-        c = m%n
-        while m%n != 0:
-            m,n=n,m%n
-            continue
-        else:
-            print (n)
-            break
-call()
-        
-def maths():
-    import math
-    m=int(input('Enter the no.1 for gcd: '))
-    n=int(input('Enter the no.2 for gcd: '))
-    a = math.gcd(m,n)
-    print (a)
- 
- 
-maths()    
+import math
+
+
+def gcd_by_hand(m, n):
+    """Euclid's algorithm: keep replacing (m, n) with (n, m % n) until n is 0."""
+    while n != 0:
+        m, n = n, m % n
+    return abs(m)
+
+
+def main():
+    try:
+        m = int(input('Enter the no.1 for gcd: '))
+        n = int(input('Enter the no.2 for gcd: '))
+    except ValueError:
+        print('Please enter whole numbers only.')
+        return
+
+    print('GCD (by hand):', gcd_by_hand(m, n))
+    print('GCD (math.gcd):', math.gcd(m, n))
+
+
+main()

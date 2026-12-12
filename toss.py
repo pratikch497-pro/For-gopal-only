@@ -1,5 +1,3 @@
-while True :
-     import random
-     c = random.choice(['heads','tails'])
-     print (c)
-     break
+import random
+
+print(random.choice(['heads', 'tails']))
